@@ -104,6 +104,7 @@ package sargantana_vidriol_pkg;
   parameter type          idx_t           = logic [INDEX_WIDTH-1:0];
   parameter type          vpn_t           = logic [VPN_WIDTH-1:0];
   parameter type          ppn_t           = logic [PPN_WIDTH-1:0];
+  typedef logic [43:0] guest_ppn_t; // Full RV64 PTE page number for trap reporting.
   parameter type          tag_t           = logic [TAG_WIDTH-1:0];
   parameter type          tagidx_t        = logic [TAG_IDX_WIDTH-1:0];
   parameter type          wayidx_t        = logic [ASSOCIATIVITY_IDX-1:0];
@@ -155,7 +156,9 @@ typedef struct packed {
     logic     nc_resp          ;
     logic     xcpt_valid       ;  // exception occurred during fetch
     XCPT_TYPE xcpt_cause       ;
-    ppn_t     guest_ppn        ;
+    guest_ppn_t guest_ppn      ;
+    logic     guest_implicit   ;  // Guest fault was on the implicit read of a VS-stage PTE
+    logic [11:0] guest_pte_off ;  // Byte offset of that PTE in page guest_ppn (0 unless guest_implicit)
     logic     guest_xcpt_valid ;  // exception occurred during fetch
     XCPT_TYPE guest_xcpt_cause ;
     PMA_TYPE  pma              ;
@@ -167,7 +170,9 @@ typedef struct packed {
     ppn_t     ppn              ;  // physical address in
     logic     xcpt_valid       ;  // exception occurred during fetch
     XCPT_TYPE xcpt_cause       ;
-    ppn_t     guest_ppn        ;  // Hypervisor implementation
+    guest_ppn_t guest_ppn      ;  // Hypervisor implementation
+    logic     guest_implicit   ;  // Guest fault was on the implicit read of a VS-stage PTE
+    logic [11:0] guest_pte_off ;  // Byte offset of that PTE in page guest_ppn (0 unless guest_implicit)
     logic     guest_xcpt_valid ;  // exception occurred during fetch
     XCPT_TYPE guest_xcpt_cause ;
     PMA_TYPE  pma              ;

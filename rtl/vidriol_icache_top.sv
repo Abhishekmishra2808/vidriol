@@ -821,6 +821,8 @@ generate
     assign s1_tresp_d.xcpt_valid = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.xcpt_valid : '0 ;
     assign s1_tresp_d.xcpt_cause = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.xcpt_cause : `ICACHE_PKG_NAME::XCPT_TYPE'(0) ;
     assign s1_tresp_d.guest_ppn  = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_ppn : '0 ;
+    assign s1_tresp_d.guest_implicit = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_implicit : '0 ;
+    assign s1_tresp_d.guest_pte_off  = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_pte_off  : '0 ;
     assign s1_tresp_d.guest_xcpt_valid = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_xcpt_valid : '0 ;
     assign s1_tresp_d.guest_xcpt_cause = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_xcpt_cause : `ICACHE_PKG_NAME::XCPT_TYPE'(0) ;
     assign s1_tresp_d.pma        = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.pma        : '0 ;
@@ -839,6 +841,8 @@ generate
     assign s2_tresp.xcpt_valid = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.xcpt_valid : '0 ;
     assign s2_tresp.xcpt_cause = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.xcpt_cause : `ICACHE_PKG_NAME::XCPT_TYPE'(0) ;
     assign s2_tresp.guest_ppn = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_ppn : '0 ;
+    assign s2_tresp.guest_implicit = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_implicit : '0 ;
+    assign s2_tresp.guest_pte_off  = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_pte_off  : '0 ;
     assign s2_tresp.guest_xcpt_valid = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_xcpt_valid : '0 ;
     assign s2_tresp.guest_xcpt_cause = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.guest_xcpt_cause : `ICACHE_PKG_NAME::XCPT_TYPE'(0) ;
     assign s2_tresp.pma        = (treq_o.valid  | (tresp_i.ptw_v & tlb_miss_active)) ? tresp_i.pma        : '0 ;
@@ -866,6 +870,8 @@ assign dresp_o.ready       = (s1_stall | s2_stall | invalidation_dresp_block_q) 
 assign dresp_o.pma         = tresp_i.pma;
 assign dresp_o.nc_resp     = dresp_o.valid & nc_buffer_read &~ (dreq_i.kill | dreq_i.flush);
 assign dresp_o.guest_ppn   = (s2_tresp.guest_xcpt_valid & s2_fetch_valid_q) ? s2_tresp.guest_ppn  : '0;
+assign dresp_o.guest_implicit = (s2_tresp.guest_xcpt_valid & s2_fetch_valid_q) & s2_tresp.guest_implicit;
+assign dresp_o.guest_pte_off  = (s2_tresp.guest_xcpt_valid & s2_fetch_valid_q) ? s2_tresp.guest_pte_off : '0;
 assign dresp_o.guest_xcpt_valid  = (s2_tresp.guest_xcpt_valid & s2_fetch_valid_q);
 assign dresp_o.guest_xcpt_cause  = (s2_tresp.guest_xcpt_valid & s2_fetch_valid_q) ? s2_tresp.guest_xcpt_cause  : `ICACHE_PKG_NAME::XCPT_TYPE'(0);
 

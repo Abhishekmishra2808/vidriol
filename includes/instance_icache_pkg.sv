@@ -156,6 +156,8 @@ typedef struct packed {
     logic     xcpt_valid       ;  // exception occurred during fetch
     XCPT_TYPE xcpt_cause       ;
     guest_ppn_t guest_ppn      ;
+    logic     guest_implicit   ;  // Guest fault was on the implicit read of a VS-stage PTE
+    logic [11:0] guest_pte_off ;  // Byte offset of that PTE in page guest_ppn (0 unless guest_implicit)
     logic     guest_xcpt_valid ;  // exception occurred during fetch
     XCPT_TYPE guest_xcpt_cause ;
     PMA_TYPE  pma              ;
@@ -168,6 +170,8 @@ typedef struct packed {
     logic     xcpt_valid       ;  // exception occurred during fetch
     XCPT_TYPE xcpt_cause       ;
     guest_ppn_t guest_ppn      ;  // Hypervisor implementation
+    logic     guest_implicit   ;  // Guest fault was on the implicit read of a VS-stage PTE
+    logic [11:0] guest_pte_off ;  // Byte offset of that PTE in page guest_ppn (0 unless guest_implicit)
     logic     guest_xcpt_valid ;  // exception occurred during fetch
     XCPT_TYPE guest_xcpt_cause ;
     PMA_TYPE  pma              ;
